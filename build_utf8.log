@@ -1,0 +1,19 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+D:\visual_studio\tp\Project_v\Project_v\Models\SmartStudyContext.cs(45,10): warning CS1030: #warning: 'To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.' [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AccountController.cs(82,52): error CS1503: Argument 3: cannot convert from 'long' to 'int' [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AdminController.cs(100,38): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AdminController.cs(122,38): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Views\Shared\_Layout.cshtml(30,30): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+
+Build FAILED.
+
+D:\visual_studio\tp\Project_v\Project_v\Models\SmartStudyContext.cs(45,10): warning CS1030: #warning: 'To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.' [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AdminController.cs(100,38): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AdminController.cs(122,38): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Views\Shared\_Layout.cshtml(30,30): warning CS8602: Dereference of a possibly null reference. [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+D:\visual_studio\tp\Project_v\Project_v\Controllers\AccountController.cs(82,52): error CS1503: Argument 3: cannot convert from 'long' to 'int' [D:\visual_studio\tp\Project_v\Project_v\Project_v.csproj]
+    4 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.81
