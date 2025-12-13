@@ -7,6 +7,8 @@ public partial class Admin
 {
     public long Id { get; set; }
 
+    public float? Salary { get; set; }
+
     public virtual ICollection<Bulletin> Bulletins { get; set; } = new List<Bulletin>();
 
     public virtual ICollection<EmploiDuTemp> EmploiDuTemps { get; set; } = new List<EmploiDuTemp>();

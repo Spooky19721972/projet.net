@@ -7,7 +7,9 @@ public partial class Etudiant
 {
     public long Id { get; set; }
 
-    public string Matricule { get; set; } = null!;
+    public string Apogee { get; set; } = null!;
+
+    public string Niveau { get; set; } = null!;
 
     public long? GroupeId { get; set; }
 

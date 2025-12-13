@@ -21,23 +21,23 @@
                         <div class="text-danger">@Html.ValidationSummary(false)</div>
                         <input type="hidden" name="exerciceId" value="@Model.Id" />
 
-                        @if(Model.Questions != null && Model.Questions.Any())
+                        @if(Model is Project_v.Models.QCM qcm && qcm.Questions.Any())
                         {
                             <!-- QUIZ MODE -->
                             <h5 class="mb-4 text-primary"><i class="fas fa-question-circle me-2"></i>Répondez aux questions</h5>
                             
-                            @foreach(var question in Model.Questions)
+                            @foreach(var question in qcm.Questions)
                             {
                                 <div class="card mb-4 border-light bg-light">
                                     <div class="card-body">
-                                        <h6 class="fw-bold">@question.Texte <span class="badge bg-secondary float-end">@question.Points pts</span></h6>
+                                        <h6 class="fw-bold">@question.Enonce <span class="badge bg-secondary float-end">@question.Points pts</span></h6>
                                         <div class="mt-3">
                                             @foreach(var choix in question.Choix)
                                             {
                                                 <div class="form-check">
                                                     <input class="form-check-input" type="checkbox" name="reponses[@question.Id]" value="@choix.Id" id="c_@choix.Id">
                                                     <label class="form-check-label" for="c_@choix.Id">
-                                                        @choix.Texte
+                                                        @choix.Libelle
                                                     </label>
                                                 </div>
                                             }

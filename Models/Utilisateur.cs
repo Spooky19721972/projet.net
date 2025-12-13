@@ -15,6 +15,8 @@ public partial class Utilisateur
 
     public string MotDePasseHash { get; set; } = null!;
 
+    public string Role { get; set; } = null!;
+
     public virtual Admin? Admin { get; set; }
 
     public virtual Etudiant? Etudiant { get; set; }

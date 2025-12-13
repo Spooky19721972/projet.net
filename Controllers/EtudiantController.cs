@@ -92,11 +92,19 @@ namespace Project_v.Controllers
         {
             var exercise = await _context.Exercices
                 .Include(e => e.Groupe)
-                .Include(e => e.Questions)
-                .ThenInclude(q => q.Choix)
                 .FirstOrDefaultAsync(e => e.Id == id);
 
             if (exercise == null) return NotFound();
+
+            if (exercise is QCM)
+            {
+                await _context.Entry((QCM)exercise)
+                    .Collection(q => q.Questions)
+                    .Query()
+                    .Include(q => q.Choix)
+                    .LoadAsync();
+            }
+
             return View(exercise);
         }
 
@@ -108,9 +116,7 @@ namespace Project_v.Controllers
              var userId = long.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
              var exercise = await _context.Exercices
                  .Include(e => e.Groupe)
-                 .Include(e => e.Questions)
-                 .ThenInclude(q => q.Choix)
-                 .FirstOrDefaultAsync(e => e.Id == exerciceId);
+                 .FirstOrDefaultAsync(e => e.Id == exerciceId); // Questions loaded conditionally below
 
              if (exercise == null) return NotFound();
 
@@ -118,8 +124,9 @@ namespace Project_v.Controllers
              {
                  EtudiantId = userId,
                  ExerciceId = exerciceId,
-                 DateSoumission = DateTime.Now,
-                 Statut = 1 // Submitted
+                 DatePublication = DateTime.Now,
+                 DateLimite = exercise.DateLimite, // Prevent SQL overflow
+                 Statut = "Soumis" // Submitted
              };
 
              // Manual parsing of Reponses to satisfy Quiz logic (bypassing DictionaryBinder issues)
@@ -143,13 +150,20 @@ namespace Project_v.Controllers
                  }
              }
 
-             // CASE 1: QUIZ (Questions exist)
-             if (exercise.Questions.Any())
+             // Correct logic: Check if it IS a QCM type, do not rely on Questions.Any() which might be empty before loading
+             if (exercise is QCM qcm)
              {
+                 // Load questions to grade
+                 await _context.Entry(qcm)
+                        .Collection(q => q.Questions)
+                        .Query()
+                        .Include(q => q.Choix)
+                        .LoadAsync();
+
                  double score = 0;
                  if (reponses != null)
                  {
-                     foreach (var question in exercise.Questions)
+                     foreach (var question in qcm.Questions)
                      {
                          if (reponses.ContainsKey(question.Id))
                          {
@@ -168,7 +182,7 @@ namespace Project_v.Controllers
                          }
                      }
                  }
-                 soumission.NoteObtenue = score;
+                 soumission.Note = (float)score;
                  soumission.FichierPath = "QUIZ_AUTO_GRADED"; // Marker
              }
              // CASE 2: FILE UPLOAD

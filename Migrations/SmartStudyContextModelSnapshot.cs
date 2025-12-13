@@ -27,8 +27,10 @@ namespace Project_v.Migrations
                     b.Property<long>("Id")
                         .HasColumnType("bigint");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Admin__3214EC072CD35054");
+                    b.Property<float?>("Salary")
+                        .HasColumnType("real");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Admin", (string)null);
                 });
@@ -56,8 +58,7 @@ namespace Project_v.Migrations
                     b.Property<int>("Statut")
                         .HasColumnType("int");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Bulletin__3214EC0714B7464D");
+                    b.HasKey("Id");
 
                     b.HasIndex("AdminId");
 
@@ -79,21 +80,16 @@ namespace Project_v.Migrations
                     b.Property<bool>("EstCorrect")
                         .HasColumnType("bit");
 
-                    b.Property<long?>("ExerciceId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("QuestionId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Texte")
+                    b.Property<string>("Libelle")
                         .IsRequired()
                         .HasMaxLength(500)
                         .IsUnicode(false)
                         .HasColumnType("varchar(500)");
 
-                    b.HasKey("Id");
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("bigint");
 
-                    b.HasIndex("ExerciceId");
+                    b.HasKey("Id");
 
                     b.HasIndex("QuestionId");
 
@@ -117,8 +113,7 @@ namespace Project_v.Migrations
                     b.Property<int>("Semestre")
                         .HasColumnType("int");
 
-                    b.HasKey("Id")
-                        .HasName("PK__EmploiDu__3214EC07AD63C1C8");
+                    b.HasKey("Id");
 
                     b.HasIndex("AdminId");
 
@@ -132,17 +127,22 @@ namespace Project_v.Migrations
                     b.Property<long>("Id")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("GroupeId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Matricule")
+                    b.Property<string>("Apogee")
                         .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Etudiant__3214EC075FFAD234");
+                    b.Property<long?>("GroupeId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Niveau")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("GroupeId");
 
@@ -179,14 +179,15 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Exercice__3214EC07D570B790");
+                    b.HasKey("Id");
 
                     b.HasIndex("GroupeId");
 
                     b.HasIndex("ProfesseurId");
 
                     b.ToTable("Exercice", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Project_v.Models.Groupe", b =>
@@ -209,8 +210,7 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(100)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Groupe__3214EC071B5392E7");
+                    b.HasKey("Id");
 
                     b.ToTable("Groupe", (string)null);
                 });
@@ -232,8 +232,7 @@ namespace Project_v.Migrations
                     b.Property<double>("Valeur")
                         .HasColumnType("float");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Note__3214EC07968343E1");
+                    b.HasKey("Id");
 
                     b.HasIndex("BulletinId");
 
@@ -253,8 +252,7 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(100)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Professe__3214EC073F8AB3A2");
+                    b.HasKey("Id");
 
                     b.ToTable("Professeur", (string)null);
                 });
@@ -267,19 +265,25 @@ namespace Project_v.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("ExerciceId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("Enonce")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<double>("Points")
                         .HasColumnType("float");
 
-                    b.Property<string>("Texte")
+                    b.Property<long?>("QcmId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Type")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ExerciceId");
+                    b.HasIndex("QcmId");
 
                     b.ToTable("Question", (string)null);
                 });
@@ -322,8 +326,7 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Seance__3214EC070907DDA1");
+                    b.HasKey("Id");
 
                     b.HasIndex("EmploiDuTempsId");
 
@@ -340,7 +343,10 @@ namespace Project_v.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<DateTime>("DateSoumission")
+                    b.Property<DateTime>("DateLimite")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime>("DatePublication")
                         .HasColumnType("datetime");
 
                     b.Property<long>("EtudiantId")
@@ -355,20 +361,25 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(500)");
 
-                    b.Property<double?>("NoteObtenue")
-                        .HasColumnType("float");
+                    b.Property<float?>("Note")
+                        .HasColumnType("real");
 
-                    b.Property<int>("Statut")
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("StatutSoumissionId")
                         .HasColumnType("int");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Soumissi__3214EC072F8CC3CF");
+                    b.HasKey("Id");
 
                     b.HasIndex("EtudiantId");
 
                     b.HasIndex("ExerciceId");
 
-                    b.HasIndex("Statut");
+                    b.HasIndex("StatutSoumissionId");
 
                     b.ToTable("Soumission", (string)null);
                 });
@@ -384,8 +395,7 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__StatutBu__3214EC07F39B5EE4");
+                    b.HasKey("Id");
 
                     b.ToTable("StatutBulletin", (string)null);
                 });
@@ -401,8 +411,7 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__StatutSo__3214EC07F702A114");
+                    b.HasKey("Id");
 
                     b.ToTable("StatutSoumission", (string)null);
                 });
@@ -437,10 +446,29 @@ namespace Project_v.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(100)");
 
-                    b.HasKey("Id")
-                        .HasName("PK__Utilisat__3214EC0736A196EE");
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Utilisateur", (string)null);
+                });
+
+            modelBuilder.Entity("Project_v.Models.QCM", b =>
+                {
+                    b.HasBaseType("Project_v.Models.Exercice");
+
+                    b.ToTable("QCMs");
+                });
+
+            modelBuilder.Entity("Project_v.Models.Redaction", b =>
+                {
+                    b.HasBaseType("Project_v.Models.Exercice");
+
+                    b.ToTable("Redactions");
                 });
 
             modelBuilder.Entity("Project_v.Models.Admin", b =>
@@ -484,10 +512,6 @@ namespace Project_v.Migrations
 
             modelBuilder.Entity("Project_v.Models.Choix", b =>
                 {
-                    b.HasOne("Project_v.Models.Exercice", null)
-                        .WithMany("Choix")
-                        .HasForeignKey("ExerciceId");
-
                     b.HasOne("Project_v.Models.Question", "Question")
                         .WithMany("Choix")
                         .HasForeignKey("QuestionId")
@@ -588,14 +612,13 @@ namespace Project_v.Migrations
 
             modelBuilder.Entity("Project_v.Models.Question", b =>
                 {
-                    b.HasOne("Project_v.Models.Exercice", "Exercice")
+                    b.HasOne("Project_v.Models.QCM", "Qcm")
                         .WithMany("Questions")
-                        .HasForeignKey("ExerciceId")
+                        .HasForeignKey("QcmId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_Question_Exercice");
+                        .HasConstraintName("FK_Question_QCM");
 
-                    b.Navigation("Exercice");
+                    b.Navigation("Qcm");
                 });
 
             modelBuilder.Entity("Project_v.Models.Seance", b =>
@@ -631,17 +654,31 @@ namespace Project_v.Migrations
                         .IsRequired()
                         .HasConstraintName("FK_Soumission_Exo");
 
-                    b.HasOne("Project_v.Models.StatutSoumission", "StatutNavigation")
+                    b.HasOne("Project_v.Models.StatutSoumission", null)
                         .WithMany("Soumissions")
-                        .HasForeignKey("Statut")
-                        .IsRequired()
-                        .HasConstraintName("FK_Soumission_Statut");
+                        .HasForeignKey("StatutSoumissionId");
 
                     b.Navigation("Etudiant");
 
                     b.Navigation("Exercice");
+                });
 
-                    b.Navigation("StatutNavigation");
+            modelBuilder.Entity("Project_v.Models.QCM", b =>
+                {
+                    b.HasOne("Project_v.Models.Exercice", null)
+                        .WithOne()
+                        .HasForeignKey("Project_v.Models.QCM", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Project_v.Models.Redaction", b =>
+                {
+                    b.HasOne("Project_v.Models.Exercice", null)
+                        .WithOne()
+                        .HasForeignKey("Project_v.Models.Redaction", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Project_v.Models.Admin", b =>
@@ -672,10 +709,6 @@ namespace Project_v.Migrations
 
             modelBuilder.Entity("Project_v.Models.Exercice", b =>
                 {
-                    b.Navigation("Choix");
-
-                    b.Navigation("Questions");
-
                     b.Navigation("Soumissions");
                 });
 
@@ -717,6 +750,11 @@ namespace Project_v.Migrations
                     b.Navigation("Etudiant");
 
                     b.Navigation("Professeur");
+                });
+
+            modelBuilder.Entity("Project_v.Models.QCM", b =>
+                {
+                    b.Navigation("Questions");
                 });
 #pragma warning restore 612, 618
         }

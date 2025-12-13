@@ -81,31 +81,72 @@ namespace Project_v.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateExercise(Exercice exercice)
+        public async Task<IActionResult> CreateExercise(QCM model, string AssignmentType)
         {
             var userId = long.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
-            exercice.ProfesseurId = userId;
-            exercice.DatePublication = DateTime.Now;
-
-            // Remove navigation properties from validation as we only set FKs
-            ModelState.Remove("Groupe");
-            ModelState.Remove("Professeur");
-
-            // Fix for nested validation errors on "Exercice" and "Question" navigation props
-            // The model binder tries to validate the "Exercice" property on each Question, which is null
-            foreach (var key in ModelState.Keys.Where(k => k.Contains(".Exercice") || k.Contains(".Question")).ToList())
+            
+            // Validate specific logic
+            if (AssignmentType == "QUIZ")
             {
-                ModelState.Remove(key);
-            }
+                // It's a QCM
+                model.ProfesseurId = userId;
+                model.DatePublication = DateTime.Now;
+                
+                // Clear validation for navigation props
+                ModelState.Remove("Groupe");
+                ModelState.Remove("Professeur");
+                foreach (var key in ModelState.Keys.Where(k => k.Contains(".Exercice") || k.Contains(".Question") || k.Contains("IdNavigation")).ToList())
+                {
+                     ModelState.Remove(key);
+                }
+                
+                // Set default question type
+                if (model.Questions != null)
+                {
+                    foreach (var q in model.Questions)
+                    {
+                        q.Type = "MultipleChoice";
+                    }
+                }
 
-            if (ModelState.IsValid)
-            {
-                _context.Exercices.Add(exercice);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Exercises));
+                if (ModelState.IsValid)
+                {
+                    _context.Exercices.Add(model); // Adds as QCM
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Exercises));
+                }
             }
+            else
+            {
+                // It's a file upload (Standard Exercice)
+                var exercice = new Exercice
+                {
+                    Titre = model.Titre,
+                    Description = model.Description,
+                    DateLimite = model.DateLimite,
+                    GroupeId = model.GroupeId,
+                    DatePublication = DateTime.Now,
+                    ProfesseurId = userId
+                };
+
+                ModelState.Remove("Groupe");
+                ModelState.Remove("Professeur");
+                // Remove Questions validation errors since we don't care about them for File upload
+                foreach (var key in ModelState.Keys.Where(k => k.StartsWith("Questions")).ToList())
+                {
+                    ModelState.Remove(key);
+                }
+
+                if (ModelState.IsValid)
+                {
+                    _context.Exercices.Add(exercice); // Adds as Exercice (Discriminator = Exercice)
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Exercises));
+                }
+            }
+            
             ViewBag.Groupes = _context.Groupes.ToList();
-            return View(exercice);
+            return View(model);
         }
 
         public async Task<IActionResult> Submissions(long id) // exerciseId

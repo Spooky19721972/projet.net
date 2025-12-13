@@ -65,5 +65,63 @@ namespace Project_v.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public IActionResult CreateUser()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateUser(string prenom, string nom, string email, string password, string role, string apogee, string specialite, string niveau)
+        {
+            if (_context.Utilisateurs.Any(u => u.Email == email))
+            {
+                ViewBag.Error = "Email already exists.";
+                return View();
+            }
+
+            if (string.IsNullOrEmpty(role))
+            {
+                ViewBag.Error = "Please select a valid Role.";
+                return View();
+            }
+
+            var hashedPassword = Project_v.Utilities.SecurityHelper.HashPassword(password);
+            var user = new Utilisateur
+            {
+                Prenom = prenom,
+                Nom = nom,
+                Email = email,
+                MotDePasseHash = hashedPassword,
+                Role = role
+            };
+
+            _context.Utilisateurs.Add(user);
+            await _context.SaveChangesAsync();
+
+            if (role == "Etudiant")
+            {
+                var etudiant = new Etudiant
+                {
+                    Id = user.Id,
+                    Apogee = apogee,
+                    Niveau = niveau ?? "L1"
+                };
+                _context.Etudiants.Add(etudiant);
+            }
+            else if (role == "Professeur")
+            {
+                var prof = new Professeur
+                {
+                    Id = user.Id,
+                    Specialite = !string.IsNullOrEmpty(specialite) ? specialite : "Général"
+                };
+                _context.Professeurs.Add(prof);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
     }
 }

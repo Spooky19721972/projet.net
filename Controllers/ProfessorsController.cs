@@ -47,7 +47,8 @@ namespace Project_v.Controllers
                     Nom = nom,
                     Prenom = prenom,
                     Email = email,
-                    MotDePasseHash = hashedPassword
+                    MotDePasseHash = hashedPassword,
+                    Role = "Professeur"
                 };
 
                 _context.Utilisateurs.Add(user);
@@ -56,7 +57,7 @@ namespace Project_v.Controllers
                 var professeur = new Professeur
                 {
                     Id = user.Id,
-                    Specialite = specialite
+                    Specialite = !string.IsNullOrEmpty(specialite) ? specialite : "Général"
                 };
                 _context.Professeurs.Add(professeur);
                 await _context.SaveChangesAsync();

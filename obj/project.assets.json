@@ -7594,23 +7594,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\houss\\.nuget\\packages\\": {},
+    "C:\\Users\\dell\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\visual_studio\\tp\\Project_v\\Project_v\\Project_v.csproj",
+      "projectUniqueName": "C:\\Users\\dell\\Desktop\\SSprojet\\projet_test_.net\\Project_v.csproj",
       "projectName": "Project_v",
-      "projectPath": "D:\\visual_studio\\tp\\Project_v\\Project_v\\Project_v.csproj",
-      "packagesPath": "C:\\Users\\houss\\.nuget\\packages\\",
-      "outputPath": "D:\\visual_studio\\tp\\Project_v\\Project_v\\obj\\",
+      "projectPath": "C:\\Users\\dell\\Desktop\\SSprojet\\projet_test_.net\\Project_v.csproj",
+      "packagesPath": "C:\\Users\\dell\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dell\\Desktop\\SSprojet\\projet_test_.net\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\houss\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dell\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

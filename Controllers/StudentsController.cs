@@ -50,7 +50,8 @@ namespace Project_v.Controllers
                     Nom = nom,
                     Prenom = prenom,
                     Email = email,
-                    MotDePasseHash = hashedPassword
+                    MotDePasseHash = hashedPassword,
+                    Role = "Etudiant"
                 };
 
                 _context.Utilisateurs.Add(user);
@@ -59,8 +60,9 @@ namespace Project_v.Controllers
                 var etudiant = new Etudiant
                 {
                     Id = user.Id,
-                    Matricule = matricule,
-                    GroupeId = groupeId
+                    Apogee = matricule,
+                    GroupeId = groupeId,
+                    Niveau = "L1" // Default value
                 };
                 _context.Etudiants.Add(etudiant);
                 await _context.SaveChangesAsync();
@@ -100,7 +102,7 @@ namespace Project_v.Controllers
                 etudiant.IdNavigation.Nom = nom;
                 etudiant.IdNavigation.Prenom = prenom;
                 etudiant.IdNavigation.Email = email;
-                etudiant.Matricule = matricule;
+                etudiant.Apogee = matricule;
                 etudiant.GroupeId = groupeId;
 
                 _context.Update(etudiant);

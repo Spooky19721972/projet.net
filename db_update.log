@@ -1,0 +1,110 @@
+﻿Using project 'C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj'.
+Using startup project 'C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj'.
+dotnet msbuild /target:GetEFProjectMetadata "/property:EFProjectMetadataFile=C:\Program Files\KMSpico\temp\tmp2y51xc.tmp" /verbosity:quiet /nologo C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj
+dotnet msbuild /target:GetEFProjectMetadata "/property:EFProjectMetadataFile=C:\Program Files\KMSpico\temp\tmppbdxb1.tmp" /verbosity:quiet /nologo C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj
+Build started...
+dotnet build C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj /verbosity:quiet /nologo /p:PublishAot=false
+
+La g├®n├®ration a r├®ussi.
+    0 Avertissement(s)
+    0 Erreur(s)
+
+Temps ├®coul├® 00:00:02.24
+
+Build succeeded.
+dotnet exec --depsfile C:\Users\dell\Desktop\SSprojet\projet_test_.net\bin\Debug\net8.0\Project_v.deps.json --additionalprobingpath C:\Users\dell\.nuget\packages --additionalprobingpath "C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages" --runtimeconfig C:\Users\dell\Desktop\SSprojet\projet_test_.net\bin\Debug\net8.0\Project_v.runtimeconfig.json C:\Users\dell\.dotnet\tools\.store\dotnet-ef\9.0.0\dotnet-ef\9.0.0\tools\net8.0\any\tools\netcoreapp2.0\any\ef.dll database update --assembly C:\Users\dell\Desktop\SSprojet\projet_test_.net\bin\Debug\net8.0\Project_v.dll --project C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj --startup-assembly C:\Users\dell\Desktop\SSprojet\projet_test_.net\bin\Debug\net8.0\Project_v.dll --startup-project C:\Users\dell\Desktop\SSprojet\projet_test_.net\Project_v.csproj --project-dir C:\Users\dell\Desktop\SSprojet\projet_test_.net\ --root-namespace Project_v --language C# --framework net8.0 --nullable --working-dir C:\Users\dell\Desktop\SSprojet\projet_test_.net --verbose
+Using assembly 'Project_v'.
+Using startup assembly 'Project_v'.
+Using application base 'C:\Users\dell\Desktop\SSprojet\projet_test_.net\bin\Debug\net8.0'.
+Using working directory 'C:\Users\dell\Desktop\SSprojet\projet_test_.net'.
+Using root namespace 'Project_v'.
+Using project directory 'C:\Users\dell\Desktop\SSprojet\projet_test_.net\'.
+Remaining arguments: .
+Finding DbContext classes...
+Finding IDesignTimeDbContextFactory implementations...
+Finding application service provider in assembly 'Project_v'...
+Finding Microsoft.Extensions.Hosting service provider...
+Using environment 'Development'.
+Using application service provider from Microsoft.Extensions.Hosting.
+Found DbContext 'SmartStudyContext'.
+Finding DbContext classes in the project...
+Using context 'SmartStudyContext'.
+Finding design-time services referenced by assembly 'Project_v'...
+Finding design-time services referenced by assembly 'Project_v'...
+No referenced design-time services were found.
+Finding design-time services for provider 'Microsoft.EntityFrameworkCore.SqlServer'...
+Using design-time services from provider 'Microsoft.EntityFrameworkCore.SqlServer'.
+Finding IDesignTimeServices implementations in assembly 'Project_v'...
+No design-time services were found.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20251207180517_AddQuizTables'.
+Applying migration '20251207180517_AddQuizTables'.
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Question] (
+          [Id] bigint NOT NULL IDENTITY,
+          [Texte] text NOT NULL,
+          [Points] float NOT NULL,
+          [ExerciceId] bigint NOT NULL,
+          CONSTRAINT [PK_Question] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Question_Exercice] FOREIGN KEY ([ExerciceId]) REFERENCES [Exercice] ([Id]) ON DELETE CASCADE
+      );
+Failed executing DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE [Question] (
+    [Id] bigint NOT NULL IDENTITY,
+    [Texte] text NOT NULL,
+    [Points] float NOT NULL,
+    [ExerciceId] bigint NOT NULL,
+    CONSTRAINT [PK_Question] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Question_Exercice] FOREIGN KEY ([ExerciceId]) REFERENCES [Exercice] ([Id]) ON DELETE CASCADE
+);
+Microsoft.Data.SqlClient.SqlException (0x80131904): La cl├® ├®trang├¿re 'FK_Question_Exercice' fait r├®f├®rence ├á la table non valide 'Exercice'.
+Impossible de cr├®er la contrainte ou l'index. Voir les erreurs pr├®c├®dentes.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteNonQueryTds(String methodName, Boolean isAsync, Int32 timeout, Boolean asyncWrite)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry, String methodName)
+   at Microsoft.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQuery(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Migrations.MigrationCommand.ExecuteNonQuery(IRelationalConnection connection, IReadOnlyDictionary`2 parameterValues)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQuery(IEnumerable`1 migrationCommands, IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.Migrate(String targetMigration)
+   at Microsoft.EntityFrameworkCore.Design.Internal.MigrationsOperations.UpdateDatabase(String targetMigration, String connectionString, String contextType)
+   at Microsoft.EntityFrameworkCore.Design.OperationExecutor.UpdateDatabaseImpl(String targetMigration, String connectionString, String contextType)
+   at Microsoft.EntityFrameworkCore.Design.OperationExecutor.UpdateDatabase.<>c__DisplayClass0_0.<.ctor>b__0()
+   at Microsoft.EntityFrameworkCore.Design.OperationExecutor.OperationBase.Execute(Action action)
+ClientConnectionId:d343672e-9409-46bf-ac3d-a7be03591c20
+Error Number:1767,State:0,Class:16
+La cl├® ├®trang├¿re 'FK_Question_Exercice' fait r├®f├®rence ├á la table non valide 'Exercice'.
+Impossible de cr├®er la contrainte ou l'index. Voir les erreurs pr├®c├®dentes.

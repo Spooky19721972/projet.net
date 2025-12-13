@@ -7,13 +7,15 @@ public partial class Soumission
 {
     public long Id { get; set; }
 
-    public DateTime DateSoumission { get; set; }
+    public DateTime DatePublication { get; set; }
+
+    public DateTime DateLimite { get; set; }
 
     public string FichierPath { get; set; } = null!;
 
-    public int Statut { get; set; }
+    public string Statut { get; set; } = null!;
 
-    public double? NoteObtenue { get; set; }
+    public float? Note { get; set; }
 
     public long ExerciceId { get; set; }
 
@@ -23,5 +25,5 @@ public partial class Soumission
 
     public virtual Exercice Exercice { get; set; } = null!;
 
-    public virtual StatutSoumission StatutNavigation { get; set; } = null!;
+    // public virtual StatutSoumission StatutNavigation { get; set; } = null!;
 }

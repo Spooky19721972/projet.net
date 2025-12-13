@@ -99,9 +99,10 @@
                             <h6>Question ${questionIndex + 1}</h6>
                             <button type="button" class="btn btn-sm btn-danger" onclick="removeQuestion(${questionIndex})"><i class="fas fa-trash"></i></button>
                         </div>
+                        <input type="hidden" name="Questions[${questionIndex}].Type" value="MultipleChoice" />
                         <div class="row mb-2">
                             <div class="col-md-9">
-                                <input name="Questions[${questionIndex}].Texte" class="form-control" placeholder="Intitulé de la question" required />
+                                <input name="Questions[${questionIndex}].Enonce" class="form-control" placeholder="Intitulé de la question" required />
                             </div>
                             <div class="col-md-3">
                                 <input name="Questions[${questionIndex}].Points" type="number" class="form-control" placeholder="Points" value="1" step="0.5" required />
@@ -131,7 +132,7 @@
                         <!-- MVC Checkbox hidden input hack handling manually if needed, but value=true works for simple cases -->
                         <input type="hidden" name="Questions[${qIdx}].Choix[${cIdx}].EstCorrect" value="false">
                     </div>
-                    <input type="text" name="Questions[${qIdx}].Choix[${cIdx}].Texte" class="form-control" placeholder="Réponse ${cIdx + 1}" required>
+                    <input type="text" name="Questions[${qIdx}].Choix[${cIdx}].Libelle" class="form-control" placeholder="Réponse ${cIdx + 1}" required>
                 </div>
             `;
         }

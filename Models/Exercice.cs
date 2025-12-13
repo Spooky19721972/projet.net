@@ -23,9 +23,8 @@ public partial class Exercice
 
     public virtual Professeur Professeur { get; set; } = null!;
 
-    public virtual ICollection<Choix> Choix { get; set; } = new List<Choix>();
+    // Questions moved to QCM
+    // Choix moved to Question linkage
     
-    public virtual ICollection<Question> Questions { get; set; } = new List<Question>();
-
     public virtual ICollection<Soumission> Soumissions { get; set; } = new List<Soumission>();
 }

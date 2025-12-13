@@ -7,7 +7,7 @@ public partial class Choix
 {
     public long Id { get; set; }
 
-    public string Texte { get; set; } = null!;
+    public string Libelle { get; set; } = null!;
 
     public bool EstCorrect { get; set; }
 

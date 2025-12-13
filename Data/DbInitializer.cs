@@ -19,9 +19,9 @@ namespace Project_v.Data
 
             var users = new Utilisateur[]
             {
-                new Utilisateur { Nom = "Admin", Prenom = "System", Email = "admin@test.com", MotDePasseHash = passwordHash },
-                new Utilisateur { Nom = "Etudiant", Prenom = "Test", Email = "etudiant@test.com", MotDePasseHash = passwordHash },
-                new Utilisateur { Nom = "Professeur", Prenom = "Test", Email = "prof@test.com", MotDePasseHash = passwordHash }
+                new Utilisateur { Nom = "Admin", Prenom = "System", Email = "admin@test.com", MotDePasseHash = passwordHash, Role = "Admin" },
+                new Utilisateur { Nom = "Etudiant", Prenom = "Test", Email = "etudiant@test.com", MotDePasseHash = passwordHash, Role = "Etudiant" },
+                new Utilisateur { Nom = "Professeur", Prenom = "Test", Email = "prof@test.com", MotDePasseHash = passwordHash, Role = "Professeur" }
             };
 
             foreach (var u in users)
@@ -36,7 +36,7 @@ namespace Project_v.Data
 
             // Create Etudiant
             var etudiantUser = users[1];
-            context.Etudiants.Add(new Etudiant { Id = etudiantUser.Id, Matricule = "MAT123456" });
+            context.Etudiants.Add(new Etudiant { Id = etudiantUser.Id, Apogee = "MAT123456", Niveau = "L1" });
 
             // Create Professeur
             var profUser = users[2];

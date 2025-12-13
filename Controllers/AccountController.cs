@@ -49,7 +49,7 @@ namespace Project_v.Controllers
 
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(type: ClaimTypes.NameIdentifier, value: user.Id.ToString()),
                 new Claim(ClaimTypes.Name, $"{user.Prenom} {user.Nom}"),
                 new Claim(ClaimTypes.Email, user.Email)
             };
